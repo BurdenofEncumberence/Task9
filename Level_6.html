@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Dev Mini-Quest (Levels 1–6)</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card shadow-sm">
+            <img src="maxresdefault.jpg" class="card-img-top" alt="..." style="height: 250px; object-fit: cover;">
+            <div class="card-body">
+              <span class="badge text-bg-primary">Level 6</span>
+              <h5 class="h4 fw-bold mt-2">Conditionals: Pick the Correct Door</h5>
+              <p class="text-muted mb-4">Click a door. Only one is correct. Use <strong>if/else</strong>.</p>
+              <div class="d-flex gap-2 mb-3">
+                <button class="btn w-33 flex-fill" style="background-color: #2e7d32; color: white;" onclick="pickDoor(1)">
+                  <i class="bi bi-door-open me-1"></i> Door 1
+                </button>
+                <button class="btn w-33 flex-fill" style="background-color: #f9a825; color: white;" onclick="pickDoor(2)">
+                  <i class="bi bi-door-open me-1"></i> Door 2
+                </button>
+                <button class="btn w-33 flex-fill" style="background-color: #c62828; color: white;" onclick="pickDoor(3)">
+                  <i class="bi bi-door-open me-1"></i> Door 3
+                </button>
+              </div>
+              <div id="doorResult" class="p-3 rounded mb-3" style="background-color: #e0e0e0; min-height: 60px;">
+                Choose a door to see the result.
+              </div>
+              <hr>
+              <div class="d-flex gap-2">
+                <button class="btn btn-secondary w-50" onclick="window.location.href = 'level_5.html'">
+                  <i class="bi bi-arrow-left"></i> Back
+                </button>
+                <button class="btn btn-dark w-50" onclick="window.location.href = 'level_1.html'">
+                  <i class="bi bi-arrow-clockwise"></i> Restart (Level 1)
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="text-center text-muted small mt-3 mb-0">
+            Screenshot #6: Click a door and show the result message.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const correctDoor = 1;
+
+      function pickDoor(door) {
+        const result = document.getElementById('doorResult');
+        if (door === correctDoor) {
+          result.style.backgroundColor = '#c8e6c9';
+          result.innerHTML = '<strong>🎉 Correct!</strong> Door ' + door + ' was the right choice!';
+        } else {
+          result.style.backgroundColor = '#ffcdd2';
+          result.innerHTML = '<strong>❌ Wrong!</strong> Door ' + door + ' was not the correct door. Try again!';
+        }
+      }
+    </script>
+  </body>
+</html>
